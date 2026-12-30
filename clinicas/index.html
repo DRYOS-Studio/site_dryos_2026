@@ -200,69 +200,106 @@
       </div>
     </section>
 
-    <section class="section section-surface" aria-labelledby="entregaveis-title">
+    <section class="section section-paper" aria-labelledby="entregaveis-title" id="entregaveis">
       <div class="container">
         <div class="method-intro">
           <p class="eyebrow">Entregáveis</p>
           <h2 id="entregaveis-title">O que a Dryos implanta e opera com a sua clínica.</h2>
         </div>
 
-        <div class="deliverables-grid">
-          <article class="deliverable-item">
-            <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect x="4" y="5" width="20" height="18" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M4 10H24M9 15H19M9 19H15" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <h3>Sites e páginas de consulta</h3>
-            <p>Páginas pensadas para leitura no celular, que explicam sua abordagem com clareza, identificam nome, CRM e RQE e facilitam o agendamento no WhatsApp.</p>
+        <div class="deliverables-layout">
+          <article class="deliverable-spotlight" data-wa-demo>
+            <div class="deliverable-spotlight-copy">
+              <h3>Atendimento ágil no WhatsApp e roteiros</h3>
+              <p>Primeira resposta fora de hora e triagem inicial, com roteiro claro de acolhimento e retorno. Se quiser, uma IA treinada com a base de conhecimento da sua clínica responde as dúvidas de rotina, e a secretária acompanha e assume a conversa quando precisar.</p>
+            </div>
+            <div class="wa-demo wa-demo--spotlight" aria-label="Exemplo de conversa no WhatsApp à noite">
+              <div class="wa-demo-head">
+                <picture>
+                  <source srcset="/images/funcionarios/iris.webp" type="image/webp">
+                  <img src="/images/funcionarios/iris.jpg" alt="" width="40" height="40" loading="lazy" decoding="async">
+                </picture>
+                <div>
+                  <strong>Íris · clínica</strong>
+                  <span class="mono">22:04 · triagem inicial</span>
+                </div>
+              </div>
+              <div class="wa-demo-body">
+                <div class="wa-bubble wa-bubble--in" data-wa-msg>
+                  <p>Olá, vocês atendem amanhã à tarde?</p>
+                  <time class="mono" datetime="PT22H04M">22:04</time>
+                </div>
+                <div class="wa-typing" data-wa-typing aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="wa-bubble wa-bubble--out" data-wa-msg>
+                  <p>Oi! Sou a Íris da clínica. Atendemos amanhã: 14h, 16h ou 17h30. Qual horário prefere?</p>
+                  <time class="mono" datetime="PT22H04M">22:04</time>
+                </div>
+                <div class="wa-bubble wa-bubble--in" data-wa-msg>
+                  <p>16h serve.</p>
+                  <time class="mono" datetime="PT22H05M">22:05</time>
+                </div>
+                <div class="wa-typing" data-wa-typing aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="wa-bubble wa-bubble--out" data-wa-msg>
+                  <p>Perfeito. Consulta confirmada para amanhã, 16h. Envio as orientações de chegada em seguida.</p>
+                  <time class="mono" datetime="PT22H05M">22:05</time>
+                </div>
+                <p class="wa-handoff" data-wa-msg>Secretária acompanha esta conversa e pode assumir quando precisar.</p>
+              </div>
+            </div>
           </article>
 
-          <article class="deliverable-item">
-            <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <circle cx="14" cy="14" r="9" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="14" cy="14" r="4" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M14 2V5M14 23V26M2 14H5M23 14H26" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <h3>Gestão de Google Ads e Meta Ads</h3>
-            <p>Campanhas estruturadas por especialidade, queixa e região de atendimento, otimizadas para agendamento real e não para curtida.</p>
-          </article>
+          <div class="deliverables-grid deliverables-grid--balanced">
+            <article class="deliverable-item">
+              <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="4" y="5" width="20" height="18" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 10H24M9 15H19M9 19H15" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3>Sites e páginas de consulta</h3>
+              <p>Páginas pensadas para leitura no celular, que explicam sua abordagem com clareza, identificam nome, CRM e RQE e facilitam o agendamento no WhatsApp.</p>
+            </article>
 
-          <article class="deliverable-item">
-            <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect x="3" y="6" width="6" height="16" stroke="currentColor" stroke-width="1.5"/>
-              <rect x="11" y="6" width="6" height="12" stroke="currentColor" stroke-width="1.5"/>
-              <rect x="19" y="6" width="6" height="16" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <h3>CRM configurado para a recepção</h3>
-            <p>Implementação e organização de CRM (como Kommo ou CLINT) para que nenhum contato se perca no meio das conversas do dia.</p>
-          </article>
+            <article class="deliverable-item">
+              <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="9" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="14" cy="14" r="4" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14 2V5M14 23V26M2 14H5M23 14H26" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3>Gestão de Google Ads e Meta Ads</h3>
+              <p>Campanhas estruturadas por especialidade, queixa e região de atendimento, otimizadas para agendamento real e não para curtida.</p>
+            </article>
 
-          <article class="deliverable-item">
-            <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <path d="M5 6H23V19H12L7 23V19H5V6Z" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M10 11H18M10 14.5H15" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <h3>Atendimento ágil no WhatsApp e roteiros</h3>
-            <p>Automação de primeira resposta fora de hora e triagem inicial integrada à sua secretária, com roteiro claro de acolhimento e retorno.</p>
-          </article>
+            <article class="deliverable-item">
+              <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="3" y="6" width="6" height="16" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11" y="6" width="6" height="12" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="19" y="6" width="6" height="16" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3>CRM configurado para a recepção</h3>
+              <p>Implementação e organização de CRM para que nenhum contato se perca no meio das conversas do dia.</p>
+            </article>
 
-          <article class="deliverable-item">
-            <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <path d="M4 22H24M6 18L11 13L15 16L22 8" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M18 8H22V12" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <h3>Rastreamento e painel em tempo real</h3>
-            <p>Conexão entre anúncios, WhatsApp e agenda para você ver quantos contatos viraram consulta e qual canal traz o melhor retorno.</p>
-          </article>
+            <article class="deliverable-item">
+              <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M4 22H24M6 18L11 13L15 16L22 8" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M18 8H22V12" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3>Rastreamento e painel em tempo real</h3>
+              <p>Conexão entre anúncios, WhatsApp e agenda para você ver quantos contatos viraram consulta e qual canal traz o melhor retorno.</p>
+            </article>
 
-          <article class="deliverable-item">
-            <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect x="4" y="6" width="20" height="18" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M4 11H24M9 4V7M19 4V7M10 16.5L13 19.5L18.5 14" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <h3>Confirmação de presença e retorno de pacientes</h3>
-            <p>Lembretes antes da consulta, acompanhamento de quem pediu informação e não marcou e contato com pacientes que deixaram de voltar.</p>
-          </article>
+            <article class="deliverable-item">
+              <svg class="deliverable-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="4" y="6" width="20" height="18" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 11H24M9 4V7M19 4V7M10 16.5L13 19.5L18.5 14" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <h3>Confirmação de presença e retorno de pacientes</h3>
+              <p>Lembretes antes da consulta, acompanhamento de quem pediu informação e não marcou e contato com pacientes que deixaram de voltar.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -434,5 +471,6 @@
   </div>
 
   <script src="/js/dryos-revops/main.js" defer></script>
+  <script src="/js/dryos-revops/motion.js" defer></script>
 </body>
 </html>

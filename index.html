@@ -72,15 +72,16 @@
           <p class="hero-support">Conversa gratuita de 30 minutos. Você sai com o mapa de onde sua operação perde receita.</p>
         </div>
 
-        <aside class="flow" aria-label="Do primeiro contato ao pagamento">
+        <aside class="flow" data-hero-flow aria-label="Do primeiro contato ao pagamento">
           <p class="flow-head"><span>Do primeiro contato ao pagamento</span></p>
           <ol class="flow-list">
             <li class="flow-step flow-step--leak">
               <span class="flow-num" aria-hidden="true">01</span>
               <svg class="flow-leak" viewBox="0 0 32 64" width="32" height="64" aria-hidden="true" focusable="false">
-                <path d="M21.5 33H7.5V54" fill="none" stroke="#8A4A33" stroke-width="1"/>
-                <rect x="5" y="55" width="5" height="5" fill="#8A4A33"/>
+                <path class="flow-leak-path" d="M21.5 33H7.5V54" fill="none" stroke="#8A4A33" stroke-width="1"/>
+                <rect class="flow-leak-cap" x="5" y="55" width="5" height="5" fill="#8A4A33"/>
               </svg>
+              <span class="flow-leak-label mono" aria-hidden="true">vazou</span>
               <div class="flow-body">
                 <p class="flow-name">Primeiro contato</p>
                 <p class="flow-sub">WhatsApp, site, indicação ou anúncio</p>
@@ -217,9 +218,12 @@
               <div class="method-cell-head">
                 <h3 class="method-cell-title">02 · Converter e atender</h3>
               </div>
-              <p>Resposta imediata no WhatsApp, triagem das dúvidas iniciais e registro automático no CRM (Kommo, CLINT ou o sistema da sua operação), com passagem limpa para a equipe humana.</p>
+              <p>Resposta imediata no WhatsApp, triagem das dúvidas iniciais e registro automático no CRM, com passagem limpa para a equipe humana.</p>
             </div>
-            <div class="exec-tag">Operado com a <strong>Íris</strong> (atendimento e triagem)</div>
+            <div class="method-exec-pill" data-fd-link="iris">
+              <span class="method-exec-status" aria-hidden="true"></span>
+              <div class="exec-tag">Operado com a <strong>Íris</strong> (atendimento e triagem)</div>
+            </div>
           </article>
 
           <article class="method-cell">
@@ -229,7 +233,10 @@
               </div>
               <p>Marcação direta na agenda disponível, envio de confirmação e lembretes programados para reduzir faltas e horários vazios.</p>
             </div>
-            <div class="exec-tag">Operado com a <strong>Íris</strong> (agendamento e confirmação)</div>
+            <div class="method-exec-pill" data-fd-link="iris">
+              <span class="method-exec-status" aria-hidden="true"></span>
+              <div class="exec-tag">Operado com a <strong>Íris</strong> (agendamento e confirmação)</div>
+            </div>
           </article>
 
           <article class="method-cell">
@@ -239,7 +246,10 @@
               </div>
               <p>Envio de Pix e boleto no vencimento, confirmação automática de pagamento e régua definida para lembrete ou renegociação.</p>
             </div>
-            <div class="exec-tag">Operado com o <strong>Theo</strong> (cobrança e conciliação)</div>
+            <div class="method-exec-pill" data-fd-link="theo">
+              <span class="method-exec-status" aria-hidden="true"></span>
+              <div class="exec-tag">Operado com o <strong>Theo</strong> (cobrança e conciliação)</div>
+            </div>
           </article>
 
           <article class="method-cell">
@@ -249,7 +259,10 @@
               </div>
               <p>Rastreamento de ponta a ponta e painel em tempo real com conversão e receita. Nas clínicas, os dados do CRM voltam para os anúncios e o painel mostra também o custo por contato.</p>
             </div>
-            <div class="exec-tag">Operado com o <strong>Nero</strong> (cruzamento noturno e resumo matinal para os sócios)</div>
+            <div class="method-exec-pill" data-fd-link="nero">
+              <span class="method-exec-status" aria-hidden="true"></span>
+              <div class="exec-tag">Operado com o <strong>Nero</strong> (cruzamento noturno e resumo matinal para os sócios)</div>
+            </div>
           </article>
 
           <article class="method-cell">
@@ -259,15 +272,102 @@
               </div>
               <p>Entrada padronizada do cliente, recolhimento de documentos, liberação de acessos e rotina de acompanhamento para retorno e recompra.</p>
             </div>
-            <div class="exec-tag">Operado com o <strong>Atlas</strong> (onboarding e organização)</div>
+            <div class="method-exec-pill" data-fd-link="atlas">
+              <span class="method-exec-status" aria-hidden="true"></span>
+              <div class="exec-tag">Operado com o <strong>Atlas</strong> (onboarding e organização)</div>
+            </div>
           </article>
         </div>
 
+        <div class="product-screens" data-pending data-product-screens aria-label="Telas reais em produção">
+          <figure class="browser-frame">
+            <div class="browser-frame__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="browser-frame__viewport">
+              <img src="/images/projetos/screens/oikos-1.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" data-product-screen>
+            </div>
+            <figcaption class="browser-frame__caption mono">Oikos · visão financeira</figcaption>
+          </figure>
+          <figure class="browser-frame">
+            <div class="browser-frame__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="browser-frame__viewport">
+              <img src="/images/projetos/screens/oikos-2.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" data-product-screen>
+            </div>
+            <figcaption class="browser-frame__caption mono">Oikos · conciliação</figcaption>
+          </figure>
+          <figure class="browser-frame">
+            <div class="browser-frame__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="browser-frame__viewport">
+              <img src="/images/projetos/screens/dryos-os-1.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" data-product-screen>
+            </div>
+            <figcaption class="browser-frame__caption mono">DRYOS OS · painel operacional</figcaption>
+          </figure>
+        </div>
+
         <p class="method-note">Tudo o que instalamos nos clientes roda antes na própria Dryos. Quem atende o primeiro contato do nosso WhatsApp é a Íris.</p>
+
       </div>
     </section>
 
-    <section class="section section-surface" aria-labelledby="prova-title">
+    <section class="section section-sage" id="quem-executa" aria-labelledby="quem-executa-title" data-fd-band>
+      <div class="container">
+        <div class="fd-band-head">
+          <p class="eyebrow">Funcionários Digitais</p>
+          <h2 id="quem-executa-title">Quem executa</h2>
+        </div>
+        <div class="fd-carousel" data-fd-carousel tabindex="0" aria-label="Funcionários Digitais da Dryos">
+          <article class="fd-card" data-fd-card="iris" id="fd-iris">
+            <picture class="fd-card-photo">
+              <source srcset="/images/funcionarios/iris.webp" type="image/webp">
+              <img src="/images/funcionarios/iris.jpg" alt="" width="300" height="375" loading="lazy" decoding="async">
+            </picture>
+            <div class="fd-card-body">
+              <h3 class="fd-card-name">Íris</h3>
+              <p class="fd-card-role mono">Atendimento e triagem comercial</p>
+              <p class="fd-card-desc">Íris atende e agenda no WhatsApp 24h.</p>
+              <p class="fd-card-stages mono">Etapas 02 e 03</p>
+            </div>
+          </article>
+          <article class="fd-card" data-fd-card="theo" id="fd-theo">
+            <picture class="fd-card-photo">
+              <source srcset="/images/funcionarios/theo.webp" type="image/webp">
+              <img src="/images/funcionarios/theo.jpg" alt="" width="300" height="375" loading="lazy" decoding="async">
+            </picture>
+            <div class="fd-card-body">
+              <h3 class="fd-card-name">Theo</h3>
+              <p class="fd-card-role mono">Cobrança e gestão financeira</p>
+              <p class="fd-card-desc">Theo manda lembrete de vencimento com Pix e boleto, confirma o pagamento e renegocia.</p>
+              <p class="fd-card-stages mono">Etapa 04</p>
+            </div>
+          </article>
+          <article class="fd-card" data-fd-card="nero" id="fd-nero">
+            <picture class="fd-card-photo">
+              <source srcset="/images/funcionarios/nero.webp" type="image/webp">
+              <img src="/images/funcionarios/nero.jpg" alt="" width="300" height="375" loading="lazy" decoding="async">
+            </picture>
+            <div class="fd-card-body">
+              <h3 class="fd-card-name">Nero</h3>
+              <p class="fd-card-role mono">Inteligência de dados e indicadores</p>
+              <p class="fd-card-desc">Nero cruza atendimento, funil e faturamento à noite e entrega o resumo dos indicadores às 8h.</p>
+              <p class="fd-card-stages mono">Etapa 05</p>
+            </div>
+          </article>
+          <article class="fd-card" data-fd-card="atlas" id="fd-atlas">
+            <picture class="fd-card-photo">
+              <source srcset="/images/funcionarios/atlas.webp" type="image/webp">
+              <img src="/images/funcionarios/atlas.jpg" alt="" width="300" height="375" loading="lazy" decoding="async">
+            </picture>
+            <div class="fd-card-body">
+              <h3 class="fd-card-name">Atlas</h3>
+              <p class="fd-card-role mono">Onboarding e operações</p>
+              <p class="fd-card-desc">Atlas organiza documentos, acessos e pastas do cliente novo.</p>
+              <p class="fd-card-stages mono">Etapa 06</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="prova-title">
       <div class="container">
         <div class="section-head-split">
           <div>
@@ -431,5 +531,6 @@
   </footer>
 
   <script src="/js/dryos-revops/main.js" defer></script>
+  <script src="/js/dryos-revops/motion.js" defer></script>
 </body>
 </html>

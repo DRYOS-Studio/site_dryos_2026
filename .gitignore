@@ -1,6 +1,13 @@
 # macOS
 .DS_Store
 
+node_modules/
+images/projetos/screens/*-raw.png
+images/projetos/screens/em-scroll-*.png
+images/projetos/screens/oikos-*.png
+images/projetos/screens/demarchi-*.png
+images/projetos/screens/kratos-*.png
+
 # Imagens originais (preservadas localmente — não versionadas pra manter o repo leve)
 images/**/originals/
 
