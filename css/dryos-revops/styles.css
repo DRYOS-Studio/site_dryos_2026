@@ -2562,13 +2562,18 @@ p {
   grid-column: 1 / -1;
   min-width: 0;
 }
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1023.98px) {
   .page-clinicas .deliverables-grid--balanced {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
   }
   .page-clinicas .deliverables-grid--balanced .deliverable-item {
     grid-column: auto;
+  }
+  .page-clinicas .deliverables-grid--balanced .deliverable-item:nth-child(5) {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 9px);
+    justify-self: center;
   }
 }
 @media (min-width: 1024px) {
