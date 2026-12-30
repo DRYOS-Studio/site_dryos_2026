@@ -1348,6 +1348,44 @@ p {
   }
 }
 
+.founder-visual {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+}
+
+.founder-photo {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  line-height: 0;
+}
+
+.founder-photo picture,
+.founder-photo img {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: 0;
+}
+
+.founder-plaque--photo-support {
+  flex: 1;
+  border-top: none;
+}
+
+.founder-plaque-meta--stacked {
+  text-align: left;
+  border-bottom: 1px solid rgba(250, 250, 248, 0.18);
+  padding-bottom: 16px;
+  margin-bottom: 4px;
+}
+
 .founder-plaque {
   background: var(--oak);
   color: var(--bg);
