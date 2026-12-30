@@ -3,6 +3,38 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  /** Mostra a faixa de telas só quando todas as imagens existirem e carregarem. */
+  function initProductScreens() {
+    document.querySelectorAll('[data-product-screens]').forEach((strip) => {
+      const imgs = [...strip.querySelectorAll('[data-product-screen]')];
+      if (!imgs.length) return;
+
+      let settled = 0;
+      let allOk = true;
+
+      const finish = () => {
+        settled += 1;
+        if (settled < imgs.length) return;
+        if (allOk) strip.removeAttribute('data-pending');
+      };
+
+      imgs.forEach((img) => {
+        const onResult = (ok) => {
+          if (!ok) allOk = false;
+          finish();
+        };
+        if (img.complete) {
+          onResult(img.naturalWidth > 0);
+          return;
+        }
+        img.addEventListener('load', () => onResult(true), { once: true });
+        img.addEventListener('error', () => onResult(false), { once: true });
+      });
+    });
+  }
+
   /** Hero home: ponto percorre o fluxo e “vaza” entre 01 e 02. */
   function initHeroFlow() {
     const root = document.querySelector('[data-hero-flow]');
@@ -32,8 +64,6 @@
       dot.style.transform = `translate(${x - 5}px, ${y - 5}px)`;
       dot.style.opacity = String(opacity);
     };
-
-    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
     const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
@@ -107,16 +137,39 @@
   /** /clinicas: conversa WhatsApp da Íris com repasse à secretária. */
   function initWaDemo() {
     const demo = document.querySelector('[data-wa-demo]');
-    if (!demo || reducedMotion) return;
+    if (!demo) return;
 
-    const msgs = [...demo.querySelectorAll('[data-wa-msg]')];
-    msgs.forEach((m) => m.classList.remove('is-visible'));
+    const body = demo.querySelector('.wa-demo-body');
+    if (!body) return;
+
+    const waShell = demo.querySelector('.wa-demo');
+    const steps = [...body.children].filter(
+      (el) => el.matches('[data-wa-msg], [data-wa-typing]')
+    );
+
+    if (reducedMotion) {
+      if (waShell) waShell.classList.add('wa-demo--static');
+      steps.forEach((step) => step.classList.add('is-visible'));
+      return;
+    }
 
     const reveal = async () => {
-      for (const msg of msgs) {
-        await new Promise((r) => setTimeout(r, 900));
-        msg.classList.add('is-visible');
+      for (const step of steps) {
+        if (step.matches('[data-wa-typing]')) {
+          step.classList.add('is-visible');
+          step.setAttribute('aria-hidden', 'false');
+          await wait(1100);
+          step.classList.remove('is-visible');
+          step.setAttribute('aria-hidden', 'true');
+          continue;
+        }
+        await wait(380);
+        step.classList.add('is-visible');
       }
+    };
+
+    const startReveal = () => {
+      reveal();
     };
 
     if ('IntersectionObserver' in window) {
@@ -125,18 +178,19 @@
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               io.disconnect();
-              reveal();
+              startReveal();
             }
           });
         },
-        { threshold: 0.25 }
+        { threshold: 0.2 }
       );
       io.observe(demo);
     } else {
-      window.addEventListener('load', reveal, { once: true });
+      window.addEventListener('load', startReveal, { once: true });
     }
   }
 
+  initProductScreens();
   initHeroFlow();
   initWaDemo();
 })();

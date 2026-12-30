@@ -169,7 +169,7 @@ Páginas pensadas para leitura no celular, que explicam sua abordagem com clarez
 ### Gestão de Google Ads e Meta Ads
 Campanhas estruturadas por especialidade, queixa e região de atendimento, otimizadas para agendamento real e não para curtida.
 ### CRM configurado para a recepção
-Implementação e organização de CRM (como Kommo ou CLINT) para que nenhum contato se perca no meio das conversas do dia.
+Implementação e organização de CRM para que nenhum contato se perca no meio das conversas do dia.
 ### Atendimento ágil no WhatsApp e roteiros
 Automação de primeira resposta fora de hora e triagem inicial integrada à sua secretária, com roteiro claro de acolhimento e retorno.
 ### Rastreamento e painel em tempo real
