@@ -2334,3 +2334,182 @@ p {
 .op-faq { max-width: 880px; }
 .op-faq h2 { margin-bottom: 32px; }
 
+/* ==========================================================================
+   PREVIEW VIVO — ponto do hero, rostos FD, telas reais, demo WhatsApp
+   ========================================================================== */
+.flow { position: relative; }
+.flow-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--argila, #8A4A33);
+  border: 1px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--oak);
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.flow-dot.is-active { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .flow-dot { display: none; }
+}
+
+.exec-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.exec-avatar {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+}
+.exec-row .exec-tag { margin: 0; }
+
+.product-screens {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-strong);
+}
+@media (min-width: 900px) {
+  .product-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+}
+.product-shot {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+.product-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-bottom: 1px solid var(--line-strong);
+}
+.product-shot figcaption {
+  padding: 10px 12px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.product-shot--card { margin-top: 16px; }
+
+.page-clinicas .deliverable-item--wide {
+  grid-column: 1 / -1;
+}
+@media (min-width: 900px) {
+  .page-clinicas .deliverables-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-clinicas .deliverable-item--wide {
+    grid-column: span 2;
+  }
+}
+
+.wa-demo {
+  margin-top: 18px;
+  border: 1px solid var(--line-strong);
+  background: #0B141A;
+  max-width: 380px;
+}
+.wa-demo-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #111B21;
+  border-bottom: 1px solid rgba(250, 250, 248, 0.08);
+}
+.wa-demo-head img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border: 1px solid rgba(250, 250, 248, 0.12);
+}
+.wa-demo-head strong {
+  display: block;
+  font-size: 14px;
+  color: #E9EDEF;
+  font-weight: 600;
+}
+.wa-demo-head .mono {
+  font-size: 10px;
+  color: #8696A0;
+  letter-spacing: 0.04em;
+}
+.wa-demo-body {
+  padding: 14px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 220px;
+  background-color: #0B141A;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.wa-bubble p { margin: 0; }
+.wa-bubble {
+  max-width: 88%;
+  padding: 8px 10px 6px;
+  font-size: 13px;
+  line-height: 1.42;
+  color: #E9EDEF;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.wa-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.wa-bubble--in {
+  align-self: flex-start;
+  background: #202C33;
+  border-top-left-radius: 2px;
+}
+.wa-bubble--out {
+  align-self: flex-end;
+  background: #005C4B;
+  border-top-right-radius: 2px;
+}
+.wa-bubble time {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: #8696A0;
+  text-align: right;
+}
+.wa-handoff {
+  align-self: center;
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border: 1px dashed rgba(147, 181, 150, 0.55);
+  color: #C8E6C9;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.wa-handoff.is-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .wa-bubble,
+  .wa-handoff {
+    opacity: 1;
+    transform: none;
+  }
+}
+
