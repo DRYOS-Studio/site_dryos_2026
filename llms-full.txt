@@ -77,13 +77,12 @@ JA
 Jane Araujo
 Sócia Diretora, Acorp Eventos
 Ver sistemas e projetos em produção →
-RC
-Rafael Carvalho Revenue Operations · 15 anos
+Rafael Carvalho Revenue Operations · desde 2009
 “Automação em cima de processo bagunçado só acelera o erro.”
 Análise de dados · Automação · IA aplicada a negócios
 Engenharia de receita
-## Operação desenhada por quem trabalha com dados e sistemas há 15 anos.
-A Dryos foi fundada por Rafael Carvalho, especialista em Revenue Operations com 15 anos de experiência em análise de dados, automação e IA aplicada a negócios.
+## Operação desenhada por quem trabalha com dados e sistemas desde 2009.
+A Dryos foi fundada por Rafael Carvalho, especialista em Revenue Operations que trabalha com dados e sistemas desde 2009, hoje com foco em análise de dados, automação e IA aplicada a negócios.
 Nosso trabalho começa na arquitetura: primeiro mapeamos onde o faturamento escapa e limpamos os dados. Só depois conectamos CRM, atendimento no WhatsApp e dashboards em tempo real. Nas clínicas e consultórios médicos, integramos a isso o tráfego pago. Automação em cima de processo bagunçado só acelera o erro.
 CRM, atendimento no WhatsApp e dashboards em tempo real
 - Kommo
@@ -94,6 +93,10 @@ CRM, atendimento no WhatsApp e dashboards em tempo real
 - Meta Conversions API
 - Google Ads
 - Meta Ads
+- RD Station
+- HubSpot
+- Pipefy
+- Pipedrive
 Conhecer a trajetória do Rafael →
 ## Descubra em 30 minutos onde sua operação está perdendo receita.
 No diagnóstico gratuito, olhamos juntos como os contatos chegam hoje, como o WhatsApp responde, o que o seu CRM registra e quais números você consegue ver. Você sai com os principais gargalos mapeados e a prioridade certa para atacar primeiro.
@@ -181,7 +184,7 @@ Base comprovada
 ## Engenharia de dados e processos já rodando em operações reais.
 Como a Dryos acompanha cada contato do anúncio à consulta
 01
-### 15 anos em dados e sistemas
+### Dados e sistemas desde 2009
 Arquitetura liderada por Rafael Carvalho, especialista em RevOps, integrando anúncios, CRM, WhatsApp e painéis em tempo real.
 02
 ### Até a consulta marcada
@@ -1120,7 +1123,7 @@ Arquitetura Técnica e Engenharia
 ## A DRYOS não vende experimentos.
 Entrega operação rodando.
 Desde 2020, a DRYOS projeta e sustenta ecossistemas de dados, automação e inteligência artificial para médias e grandes empresas em todo o Brasil.
-Fundada por Rafael Carvalho — estrategista de operações e crescimento e arquiteto de sistemas com mais de uma década de vivência em operações de alta complexidade —, a DRYOS constrói cada funcionário digital dentro da plataforma proprietária DRYOS OS (Sistema Operacional de Crescimento Dryos), assegurando redundância, tolerância a falhas e estabilidade contínua.
+Fundada por Rafael Carvalho — estrategista de operações e crescimento e arquiteto de sistemas com vivência em operações de alta complexidade desde 2009 —, a DRYOS constrói cada funcionário digital dentro da plataforma proprietária DRYOS OS (Sistema Operacional de Crescimento Dryos), assegurando redundância, tolerância a falhas e estabilidade contínua.
 Método e SLA definidos: Escopo técnico detalhado por escrito antes de qualquer implementação.
 Sustentação contínua: Calibração periódica de regras de negócio, integrações e telemetria operacional.
 Soberania dos seus dados: Bases de contatos, históricos e regras pertencem 100% à sua empresa.
