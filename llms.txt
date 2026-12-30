@@ -1,10 +1,11 @@
 # DRYOS
 
-> A DRYOS constrói e opera Funcionários Digitais — agentes de IA com nome e função
-> para atendimento, cobrança, indicadores e entrada de clientes — além da base técnica
-> (infraestrutura, desenvolvimento, automações e estruturação de processos) quando a
-> operação precisa. Não é consultoria que entrega diagnóstico e vai embora: implementa
-> e opera. Atua desde 2020, no Brasil, em português.
+> A Dryos é empresa de Growth e RevOps: organiza e opera o caminho da receita do
+> primeiro contato ao pagamento — atendimento no WhatsApp, CRM, cobrança e dados —
+> com processo e medição. Para clínicas e médicos, também estrutura aquisição de
+> pacientes. Os Funcionários Digitais (Íris, Theo, Nero, Atlas) executam rotinas
+> dentro desse método. Não é consultoria que entrega diagnóstico e vai embora:
+> implementa e opera. Atua desde 2020, no Brasil, em português.
 
 Site: https://www.dryos.com.br · Contato: contato@dryos.com.br · WhatsApp: +55 21 96728-7595
 
@@ -43,15 +44,20 @@ Detalhes e escopos na página Automações. Sem tabela pública de preços.
 
 ## Páginas
 
-- [Home](https://www.dryos.com.br/): Funcionários Digitais, vilões da operação, DRYOS OS,
-  base técnica, prova social e formulário de diagnóstico.
+- [Home](https://www.dryos.com.br/): Growth e RevOps, duas portas (clínicas e operação),
+  método do primeiro contato ao pagamento, prova social e diagnóstico no WhatsApp.
+- [Clínicas e Médicos](https://www.dryos.com.br/clinicas): crescimento para consultórios
+  e clínicas particulares, do anúncio à consulta agendada, CFM 2.336/2023.
+- [Operação para Empresas](https://www.dryos.com.br/operacao): atendimento, CRM, cobrança
+  e dados para empresas de qualquer setor.
 - [Sobre](https://www.dryos.com.br/sobre): história e o que a DRYOS faz.
 - [DRYOS OS](https://www.dryos.com.br/dryos-os): plataforma unificada da operação.
 - [Estruturação de Processos](https://www.dryos.com.br/estruturacao-de-processos)
 - [Automações](https://www.dryos.com.br/automacoes)
 - [Infraestrutura](https://www.dryos.com.br/infraestrutura)
 - [DRYOS Studio](https://www.dryos.com.br/studio)
-- [Funcionários Digitais](https://www.dryos.com.br/funcionarios-digitais): Íris, Theo, Nero e Atlas.
+- [Funcionários Digitais](https://www.dryos.com.br/funcionarios-digitais): camada de execução
+  do método Dryos — Íris, Theo, Nero e Atlas ligados às etapas do funil.
 - [Projetos](https://www.dryos.com.br/projetos): soluções personalizadas em produção.
 - [Clientes](https://www.dryos.com.br/clientes): depoimentos.
 - [Contato](https://www.dryos.com.br/contato): diagnóstico, WhatsApp e e-mail.

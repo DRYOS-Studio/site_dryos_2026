@@ -23,6 +23,8 @@ BASE = "https://www.dryos.com.br"
 
 PAGES = [
     ("index.html", "/", "Home"),
+    ("clinicas/index.html", "/clinicas", "Clínicas e Médicos"),
+    ("operacao/index.html", "/operacao", "Operação para Empresas"),
     ("sobre.html", "/sobre", "Sobre"),
     ("dryos-os.html", "/dryos-os", "DRYOS OS"),
     ("estruturacao-de-processos.html", "/estruturacao-de-processos", "Estruturação de Processos"),
