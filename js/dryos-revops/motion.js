@@ -122,13 +122,13 @@
 
       const points = steps.map((step) => centerOf(step));
       moveDot(points[0].x, points[0].y);
-      await wait(180);
+      await wait(120);
 
       const mid12 = {
         x: (points[0].x + points[1].x) / 2,
         y: (points[0].y + points[1].y) / 2,
       };
-      await animateSegment(points[0], mid12, 340);
+      await animateSegment(points[0], mid12, 280);
 
       const leakEnd = leakSvg
         ? (() => {
@@ -140,11 +140,13 @@
 
       root.classList.add('is-leaking');
       placeLeakLabel(root, leakSvg, leakLabel);
-      await animateSegment(mid12, leakEnd, 420);
+      if (leakLabel) leakLabel.style.opacity = '1';
+      await animateSegment(mid12, leakEnd, 360);
       for (let i = 0; i <= 4; i += 1) {
         moveDot(leakEnd.x, leakEnd.y, 1 - i / 4);
-        await wait(40);
+        await wait(35);
       }
+      if (leakLabel) leakLabel.style.opacity = '0';
       root.classList.remove('is-leaking');
       dot.classList.remove('is-active');
       await wait(120);
@@ -166,7 +168,7 @@
       runCycle();
     };
 
-    window.addEventListener('load', () => setTimeout(start, 320), { once: true });
+    window.addEventListener('load', () => setTimeout(start, 200), { once: true });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') running = false;
     });
