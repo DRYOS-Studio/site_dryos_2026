@@ -5,7 +5,6 @@
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  /** Mostra a faixa de telas só quando todas as imagens existirem e carregarem. */
   function initProductScreens() {
     document.querySelectorAll('[data-product-screens]').forEach((strip) => {
       const imgs = [...strip.querySelectorAll('[data-product-screen]')];
@@ -35,21 +34,37 @@
     });
   }
 
-  /** Hero home: ponto percorre o fluxo e “vaza” entre 01 e 02. */
+  function placeLeakLabel(root, leakSvg, label) {
+    if (!leakSvg || !label) return;
+    const r = root.getBoundingClientRect();
+    const b = leakSvg.getBoundingClientRect();
+    label.style.transform = `translate(${b.left - r.left + 2}px, ${b.top - r.top - 20}px)`;
+  }
+
   function initHeroFlow() {
     const root = document.querySelector('[data-hero-flow]');
-    if (!root || reducedMotion) return;
+    if (!root) return;
 
     const steps = [...root.querySelectorAll('.flow-step')];
     if (steps.length < 2) return;
+
+    const leakSvg = root.querySelector('.flow-leak');
+    const leakLabel = root.querySelector('.flow-leak-label');
+
+    if (reducedMotion) {
+      root.classList.add('flow--static');
+      placeLeakLabel(root, leakSvg, leakLabel);
+      return;
+    }
 
     const dot = document.createElement('span');
     dot.className = 'flow-dot';
     dot.setAttribute('aria-hidden', 'true');
     root.appendChild(dot);
 
-    const leakSvg = root.querySelector('.flow-leak');
+    const trails = [];
     let running = false;
+    const dotR = 6.5;
 
     const centerOf = (el) => {
       const r = root.getBoundingClientRect();
@@ -60,9 +75,27 @@
       };
     };
 
+    const leaveTrail = (x, y) => {
+      const t = document.createElement('span');
+      t.className = 'flow-trail';
+      t.setAttribute('aria-hidden', 'true');
+      t.style.transform = `translate(${x - 3}px, ${y - 3}px)`;
+      root.appendChild(t);
+      trails.push(t);
+      if (trails.length > 6) {
+        const old = trails.shift();
+        old.remove();
+      }
+      requestAnimationFrame(() => {
+        t.style.opacity = '0';
+      });
+      setTimeout(() => t.remove(), 380);
+    };
+
     const moveDot = (x, y, opacity = 1) => {
-      dot.style.transform = `translate(${x - 5}px, ${y - 5}px)`;
+      dot.style.transform = `translate(${x - dotR}px, ${y - dotR}px)`;
       dot.style.opacity = String(opacity);
+      leaveTrail(x, y);
     };
 
     const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
@@ -85,16 +118,17 @@
       if (running) return;
       running = true;
       dot.classList.add('is-active');
+      root.classList.remove('is-leaking');
 
       const points = steps.map((step) => centerOf(step));
       moveDot(points[0].x, points[0].y);
-      await wait(400);
+      await wait(180);
 
       const mid12 = {
         x: (points[0].x + points[1].x) / 2,
         y: (points[0].y + points[1].y) / 2,
       };
-      await animateSegment(points[0], mid12, 520);
+      await animateSegment(points[0], mid12, 340);
 
       const leakEnd = leakSvg
         ? (() => {
@@ -104,21 +138,25 @@
           })()
         : { x: points[0].x - 18, y: mid12.y + 42 };
 
-      await animateSegment(mid12, leakEnd, 640);
-      for (let i = 0; i <= 6; i += 1) {
-        moveDot(leakEnd.x, leakEnd.y, 1 - i / 6);
-        await wait(55);
+      root.classList.add('is-leaking');
+      placeLeakLabel(root, leakSvg, leakLabel);
+      await animateSegment(mid12, leakEnd, 420);
+      for (let i = 0; i <= 4; i += 1) {
+        moveDot(leakEnd.x, leakEnd.y, 1 - i / 4);
+        await wait(40);
       }
+      root.classList.remove('is-leaking');
       dot.classList.remove('is-active');
-      await wait(280);
+      await wait(120);
 
       moveDot(points[1].x, points[1].y, 1);
-      await wait(160);
+      dot.classList.add('is-active');
+      await wait(100);
       for (let i = 2; i < points.length; i += 1) {
-        await animateSegment(points[i - 1], points[i], 480);
-        await wait(120);
+        await animateSegment(points[i - 1], points[i], 320);
+        await wait(70);
       }
-      await wait(700);
+      await wait(500);
       running = false;
       runCycle();
     };
@@ -128,69 +166,90 @@
       runCycle();
     };
 
-    window.addEventListener('load', start, { once: true });
+    window.addEventListener('load', () => setTimeout(start, 320), { once: true });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') running = false;
     });
   }
 
-  /** /clinicas: conversa WhatsApp da Íris com repasse à secretária. */
+  function initFdLinks() {
+    document.querySelectorAll('[data-fd-band]').forEach((band) => {
+      const cards = [...band.querySelectorAll('[data-fd-card]')];
+      if (!cards.length) return;
+
+      const links = [...document.querySelectorAll('[data-fd-link]')];
+      const clear = () => cards.forEach((c) => c.classList.remove('is-highlighted'));
+      const activate = (id) => {
+        clear();
+        const card = band.querySelector(`[data-fd-card="${id}"]`);
+        if (card) card.classList.add('is-highlighted');
+      };
+
+      links.forEach((pill) => {
+        const id = pill.getAttribute('data-fd-link');
+        if (!id) return;
+        pill.addEventListener('mouseenter', () => activate(id));
+        pill.addEventListener('focus', () => activate(id));
+      });
+      band.addEventListener('mouseleave', clear);
+    });
+  }
+
   function initWaDemo() {
-    const demo = document.querySelector('[data-wa-demo]');
-    if (!demo) return;
+    const demos = [...document.querySelectorAll('[data-wa-demo]')];
+    if (!demos.length) return;
 
-    const body = demo.querySelector('.wa-demo-body');
-    if (!body) return;
+    demos.forEach((demo) => {
+      const body = demo.querySelector('.wa-demo-body');
+      if (!body) return;
 
-    const waShell = demo.querySelector('.wa-demo');
-    const steps = [...body.children].filter(
-      (el) => el.matches('[data-wa-msg], [data-wa-typing]')
-    );
-
-    if (reducedMotion) {
-      if (waShell) waShell.classList.add('wa-demo--static');
-      steps.forEach((step) => step.classList.add('is-visible'));
-      return;
-    }
-
-    const reveal = async () => {
-      for (const step of steps) {
-        if (step.matches('[data-wa-typing]')) {
-          step.classList.add('is-visible');
-          step.setAttribute('aria-hidden', 'false');
-          await wait(1100);
-          step.classList.remove('is-visible');
-          step.setAttribute('aria-hidden', 'true');
-          continue;
-        }
-        await wait(380);
-        step.classList.add('is-visible');
-      }
-    };
-
-    const startReveal = () => {
-      reveal();
-    };
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              io.disconnect();
-              startReveal();
-            }
-          });
-        },
-        { threshold: 0.2 }
+      const waShell = demo.querySelector('.wa-demo');
+      const steps = [...body.children].filter(
+        (el) => el.matches('[data-wa-msg], [data-wa-typing]')
       );
-      io.observe(demo);
-    } else {
-      window.addEventListener('load', startReveal, { once: true });
-    }
+
+      if (reducedMotion) {
+        if (waShell) waShell.classList.add('wa-demo--static');
+        steps.forEach((step) => step.classList.add('is-visible'));
+        return;
+      }
+
+      const reveal = async () => {
+        for (const step of steps) {
+          if (step.matches('[data-wa-typing]')) {
+            step.classList.add('is-visible');
+            step.setAttribute('aria-hidden', 'false');
+            await wait(1100);
+            step.classList.remove('is-visible');
+            step.setAttribute('aria-hidden', 'true');
+            continue;
+          }
+          await wait(380);
+          step.classList.add('is-visible');
+        }
+      };
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                io.disconnect();
+                reveal();
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        io.observe(demo);
+      } else {
+        reveal();
+      }
+    });
   }
 
   initProductScreens();
   initHeroFlow();
+  initFdLinks();
   initWaDemo();
 })();
